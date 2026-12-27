@@ -1,0 +1,32 @@
+.form-list {
+  .form-list-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 20px;
+    .form-list-card {
+      border: 1px solid #ced4da;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      .card-actions {
+        display: flex;
+        gap: 10px;
+      }
+    }
+
+    .form-list-create-card {
+      align-items: center;
+      justify-content: center;
+
+      a {
+        font-weight: bold;
+        font-size: 28px;
+        color: #ced4da;
+        text-decoration: none;
+      }
+    }
+  }
+}

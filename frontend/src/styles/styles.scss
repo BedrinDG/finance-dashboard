@@ -1,0 +1,96 @@
+@use "auth/auth";
+
+@use "form/form-list";
+@use "form/form-create";
+
+@use "cashflow/list";
+@use "error";
+@use "layout";
+@use "main";
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../public/fonts/Roboto-Regular.ttf");
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url('../public/fonts/Roboto-Medium.ttf');
+  font-weight: bold;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Roboto, sans-serif;
+}
+
+#content-layout {
+  width: 100%;
+  padding: 100px 60px 0 60px;
+}
+
+#common-error {
+  display: none;
+  color: red;
+  text-align: center;
+}
+
+//Button styles
+.button {
+  cursor: pointer;
+  display: block;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 16px;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+.button-secondary {
+  background: #0d6efd;
+}
+
+.button-danger {
+  background: #dc3545;
+}
+
+.button-success {
+  background: #198754;
+}
+
+//Inputs styles
+.input {
+  width: 397px;
+  padding: 11px 16px;
+  outline: none;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  &::placeholder {
+    font-size: 15px;
+    color: #6c757d;
+  }
+}
+
+//Main title styles
+.title {
+  margin-bottom: 40px;
+  font-weight: bold;
+  font-size: 40px;
+  color: #052c65;
+}
+
+//Card title styles
+.title-card {
+  font-weight: bold;
+  font-size: 28px;
+  color: #290661;
+}

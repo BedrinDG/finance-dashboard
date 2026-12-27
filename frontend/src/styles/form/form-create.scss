@@ -1,0 +1,13 @@
+.form {
+  .form-card__item {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+    .item-actions {
+      display: flex;
+      justify-content: start;
+      gap: 10px;
+    }
+  }
+}

@@ -1,0 +1,206 @@
+.layout {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: 100vh;
+
+  .sidebar {
+    width: 219px;
+    border-right: 1px solid #D9d9d9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .sidebar-top-content {
+      .sidebar-logo {
+        display: block;
+        padding: 40px 70px 20px 50px;
+        border-bottom: 1px solid #D9d9d9;
+        width: 100%;
+
+        img {
+          width: 98px;
+        }
+      }
+
+      .sidebar-menu {
+        margin-top: 60px;
+        padding: 0 20px;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+
+        .sidebar-menu__item {
+          a {
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            gap: 10px;
+            text-decoration: none;
+            text-wrap: nowrap;
+
+            font-size: 14px;
+            color: #052c65;
+            fill: #052c65;
+          }
+
+          .active {
+            border: none;
+            border-radius: 5px;
+            background: #0d6efd;
+            color: #fff !important;
+            fill: #fff !important;
+          }
+        }
+
+        .wrapper {
+          .wrapper-button {
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 10px;
+            text-decoration: none;
+            text-wrap: nowrap;
+
+            p {
+              font-size: 14px;
+              color: #052c65;
+            }
+
+            svg {
+              fill: #052C65;
+            }
+          }
+
+          .wrapper-list {
+            display: none;
+            list-style: none;
+
+            .wrapper-list__item {
+              a {
+                font-size: 14px;
+                color: #0d6efd;
+              }
+            }
+          }
+        }
+
+        //класс для этого блока <li class="sidebar-menu__item wrapper">
+        .active-list {
+          border: 1px solid #0d6efd !important;
+          border-radius: 5px;
+          overflow: hidden;
+
+          .wrapper-button {
+            background: #0d6efd;
+
+            p {
+              font-size: 14px;
+              color: #fff;
+            }
+
+            svg {
+              fill: #ffffff !important;
+              rotate: 90deg;
+            }
+          }
+
+          .wrapper-list {
+            display: block !important;
+            .wrapper-list__item {
+
+              a {
+                border-radius: 0 !important;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .sidebar-bottom__content {
+      .content-balance {
+        padding: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        color: #052c65;
+        border-bottom: 1px solid #D9d9d9;
+
+        .content-balance__count {
+          margin-left: 10px;
+          font-weight: bold;
+          font-size: 14px;
+          color: #0d6efd;
+        }
+      }
+
+      .content-user {
+        padding: 20px 20px 40px 20px;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 16px;
+
+        .content-user__avatar {
+          img {
+
+          }
+        }
+
+        .content-user__name {
+          font-size: 14px;
+          line-height: 171%;
+          color: #052c65;
+        }
+      }
+    }
+  }
+
+  #content-layout {
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  .modal-window {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    position: absolute;
+    .modal-window__card {
+      border: 1px solid #ced4da;
+      border-radius: 12px;
+      background: #fff;
+
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      position: absolute;
+      padding: 40px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      .card-text {
+        text-wrap: nowrap;
+        font-weight: bold;
+        font-size: 20px;
+        text-align: center;
+        color: #290661;
+        margin-bottom: 20px;
+      }
+      .card-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+  }
+  .closed {
+    display: none !important;
+  }
+}

@@ -1,0 +1,49 @@
+.main {
+  .main-title {
+    font-weight: bold;
+    font-size: 40px;
+    color: #052c65;
+    margin-bottom: 60px;
+  }
+
+  .main-button-group {
+    .button-group__actions {
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      gap: 20px;
+
+      .actions-button {
+        display: flex;
+        gap: 20px;
+
+        button {
+          background-color: transparent;
+          border: 1px solid #6c757d;
+          border-radius: 4px;
+          cursor: pointer;
+
+          text-align: center;
+          padding: 9px;
+          width: 100px;
+          font-size: 16px;
+          letter-spacing: 0.03em;
+          color: #6c757d;
+
+        }
+
+        .active {
+          background-color: #6c757d;
+          color: white !important;
+        }
+
+        .actions-button__dates {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 15px;
+        }
+      }
+    }
+  }
+}
