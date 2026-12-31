@@ -30,6 +30,21 @@
         flex-direction: column;
         gap: 10px;
 
+        .error-text-show {
+          display: block!important;
+        }
+
+        .form-auth-error-text {
+          display:none;
+          font-size: 10px;
+          color: red;
+          margin-bottom: 2px;
+        }
+
+        .is-invalid {
+          border-color: red!important;
+        }
+
         .form-auth-group {
           display: flex;
           justify-content: start;

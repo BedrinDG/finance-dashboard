@@ -36,11 +36,8 @@ export class Login {
                 rememberMe: this.rememberMeElement.checked,
             });
 
-            console.log(result);
-
             if (result.error || !result.response || (result.response && (!result.response.tokens.accessToken || !result.response.tokens.refreshToken || !result.response.user.id || !result.response.user.name))) {
                 this.commonErrorElement.style.display = 'block';
-                console.log(ValidationUtils.validateForm(this.validations))
                 return false;
             }
             AuthUtils.setAuthInfo(result.response.tokens.accessToken, result.response.tokens.refreshToken, {
@@ -48,9 +45,7 @@ export class Login {
                 name: result.response.user.name + ' ' + result.response.user.lastName
             });
 
-            this.openNewRoute('/');
-        } else {
-            this.commonErrorElement.style.display = 'block';
+            return this.openNewRoute('/');
         }
     }
 }
