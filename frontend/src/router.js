@@ -2,11 +2,15 @@ import {IncomingList} from "./components/incoming/incoming-list";
 import {ExpenseList} from "./components/expense/expense-list";
 import {Login} from "./components/auth/login";
 import {CashflowList} from "./components/cashflow/cashflow-list";
+import {SignUp} from "./components/auth/sign-up";
+import {AuthUtils} from "./utils/auth-utils";
+import {Logout} from "./components/auth/logout";
 
 export class Router {
     constructor() {
         this.titlePageElement = document.getElementById('title');
         this.contentPageElement = document.getElementById('content');
+        this.userInfo = null;
 
         this.initEvents();
 
@@ -29,12 +33,6 @@ export class Router {
                 route: '/404',
                 title: 'Страница не найдена',
                 filePathTemplate: '/templates/pages/404.html',
-                load: () => {
-                },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             //Роуты авторизации
             {
@@ -50,15 +48,13 @@ export class Router {
                 title: 'Регистрация',
                 filePathTemplate: '/templates/pages/auth/sign-up.html',
                 load: () => {
-                },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
+                    new SignUp(this.openNewRoute.bind(this))
+                }
             },
             {
                 route: '/logout',
                 load: () => {
+                    new Logout(this.openNewRoute.bind(this))
                 }
             },
             //Роуты доходов
@@ -210,6 +206,9 @@ export class Router {
 
     async clickHandler(e) {
         let element = null;
+
+        const logoutMenuElement = document.querySelector('.logout-menu');
+
         if (e.target.nodeName === 'A') {
             element = e.target
         } else if (e.target.parentNode.nodeName === 'A') {
@@ -222,6 +221,11 @@ export class Router {
                 list.classList.toggle('active-list');
             }
             return;
+        } else if (e.target.closest('#profile-name')) {
+            if (logoutMenuElement) {
+                logoutMenuElement.classList.toggle('show-menu');
+                return;
+            }
         }
 
         if (element) {
@@ -253,16 +257,16 @@ export class Router {
                     contentBlock = document.getElementById('content-layout');
 
                     this.profileNameElement = document.getElementById('profile-name');
-                    // if (!this.userInfo) {
-                    //     let userInfo = AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)
-                    //     if (userInfo) {
-                    //         userInfo = JSON.parse(userInfo)
-                    //         if (userInfo.name) {
-                    //             this.userInfo = userInfo.name
-                    //         }
-                    //     }
-                    // }
-                    // this.profileNameElement.innerText = this.userInfo
+                    if (!this.userInfo) {
+                        let userInfo = AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)
+                        if (userInfo) {
+                            userInfo = JSON.parse(userInfo)
+                            if (userInfo.name) {
+                                this.userInfo = userInfo.name
+                            }
+                        }
+                    }
+                    this.profileNameElement.innerText = this.userInfo
 
                     this.activateMenuItem(newRoute);
                 }

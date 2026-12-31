@@ -24,10 +24,12 @@ export class ValidationUtils {
         }
 
         if (condition) {
-            element.classList.remove('is-invalid')
+            element.parentNode.previousElementSibling.classList.remove('error-text-show')
+            element.parentNode.classList.remove('is-invalid')
             return true;
         } else {
-            element.classList.add('is-invalid')
+            element.parentNode.previousElementSibling.classList.add('error-text-show')
+            element.parentNode.classList.add('is-invalid')
             return false;
         }
     }
