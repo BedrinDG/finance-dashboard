@@ -23,8 +23,6 @@ export class CashflowList {
     }
 
     showRecords(result) {
-        console.log(result);
-
         const recordsElement = document.getElementById('cashflow-table__data');
         result.forEach(element => {
             const trElement = document.createElement('tr');
@@ -32,7 +30,7 @@ export class CashflowList {
             trElement.insertCell().innerHTML = CommonUtils.getTypeFlow(element.type);
             trElement.insertCell().innerText = element.category;
             trElement.insertCell().innerText = element.amount + '$';
-            trElement.insertCell().innerText = element.date;
+            trElement.insertCell().innerText = new Intl.DateTimeFormat('ru-Ru').format(new Date(element.date));
             trElement.insertCell().innerText = element.comment;
             trElement.insertCell().innerHTML = '<div class="cashflow-icons">' +
                 '<a href="/cashflow/delete?id=' + element.id + '" class="modal-window-close">' +

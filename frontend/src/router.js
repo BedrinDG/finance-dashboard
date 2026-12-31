@@ -270,6 +270,10 @@ export class Router {
 
             }
 
+            if (newRoute.route.includes('/expense') || newRoute.route.includes('/incoming')) {
+                document.querySelector('.wrapper').classList.toggle('active-list');
+            }
+
             if (newRoute.load && typeof newRoute.load === 'function') {
                 newRoute.load();
             }

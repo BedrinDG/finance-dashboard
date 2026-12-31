@@ -9,6 +9,7 @@
     display: flex;
     flex-direction: column;
     gap: 40px;
+
     .cashflow-table__actions {
       display: flex;
       align-items: center;
@@ -53,19 +54,25 @@
       table {
         width: 100%;
         text-align: center;
+        border-collapse: collapse;
 
-        th {
-          border-top: 1px solid #dee2e6;
-          border-bottom: 1px solid #dee2e6;
+        thead {
+          tr {
+            border-top: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+          }
         }
 
-        td {
-          border-bottom: 1px solid #dee2e6;
-          .cashflow-icons {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+        tbody {
+          tr {
+            border-bottom: 1px solid #dee2e6;
+
+            .cashflow-icons {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 10px;
+            }
           }
         }
 
