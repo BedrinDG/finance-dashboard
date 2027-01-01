@@ -35,6 +35,7 @@ module.exports = {
             patterns: [
                 {from: './src/templates', to: './templates'},
                 {from: './src/public/images', to: './images'},
+                {from: './src/plugins/chartJS/chart.js', to: './js'},
             ]
         })]
 }

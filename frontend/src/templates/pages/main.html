@@ -3,28 +3,47 @@
     <div class="main-button-group">
         <div class="button-group__actions">
             <div class="actions-button">
-                <button class="active" id="today-period">Сегодня</button>
+                <button class="active period-button">Сегодня</button>
             </div>
             <div class="actions-button">
-                <button  id="week-period">Неделя</button>
+                <button class="period-button" data-period='?period=week'>Неделя</button>
             </div>
             <div class="actions-button">
-                <button id="month-period">Месяц</button>
+                <button class="period-button" data-period='?period=month'>Месяц</button>
             </div>
             <div class="actions-button">
-                <button id="year-period">Год</button>
+                <button class="period-button" data-period='?period=year'>Год</button>
             </div>
             <div class="actions-button">
-                <button id="all-period">Все</button>
+                <button class="period-button" data-period='?period=all'>Все</button>
             </div>
             <div class="actions-button">
-                <button id="interval-period">Интервал</button>
+                <button class="period-button" data-period='interval'>Интервал</button>
                 <div class="actions-button__dates">
-                    <span>с <a>Дата</a></span>
-                    <span>по <a>Дата</a></span>
+                    <span>с</span>
+                    <span class="date-trigger">
+                        <span class="date-text" id="date-from-text">Дата</span>
+                        <input type="date" id="date-from" class="hidden-date-input">
+                    </span>
+
+                    <span>по</span>
+                    <span class="date-trigger">
+                        <span class="date-text" id="date-to-text">Дата</span>
+                        <input type="date" id="date-to" class="hidden-date-input">
+                    </span>
                 </div>
             </div>
         </div>
     </div>
-    <div class="cahrts" id="charts"></div>
+    <div class="charts">
+        <div class="incoming-group">
+            <div class="incoming-title">Доходы</div>
+            <canvas id="incoming-chart"></canvas>
+        </div>
+        <div class="group-parting-line"></div>
+        <div class="expense-group">
+            <div class="expense-title">Расходы</div>
+            <canvas id="expense-chart"></canvas>
+        </div>
+    </div>
 </section>

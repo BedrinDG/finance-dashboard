@@ -5,6 +5,8 @@ import {CashflowList} from "./components/cashflow/cashflow-list";
 import {SignUp} from "./components/auth/sign-up";
 import {AuthUtils} from "./utils/auth-utils";
 import {Logout} from "./components/auth/logout";
+import {Main} from "./components/main";
+import {FileUtils} from "./utils/file-utils";
 
 export class Router {
     constructor() {
@@ -22,11 +24,9 @@ export class Router {
                 filePathTemplate: '/templates/pages/main.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new Main(this.openNewRoute.bind(this))
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
+                scripts: ['chart.js'],
             },
             //Роут страницы 404
             {
@@ -246,6 +246,12 @@ export class Router {
         const newRoute = this.routes.find(item => item.route === urlRoute);
 
         if (newRoute) {
+            if (newRoute.scripts && newRoute.scripts.length > 0) {
+                for (const script of newRoute.scripts) {
+                    await FileUtils.loadPageScript('/js/' + script);
+                }
+            }
+
             if (newRoute.title) {
                 this.titlePageElement.innerText = newRoute.title;
             }
