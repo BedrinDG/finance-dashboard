@@ -7,6 +7,9 @@ import {AuthUtils} from "./utils/auth-utils";
 import {Logout} from "./components/auth/logout";
 import {Main} from "./components/main";
 import {FileUtils} from "./utils/file-utils";
+import {IncomingCreate} from "./components/incoming/incoming-create";
+import {IncomingEdit} from "./components/incoming/incoming-edit";
+import {IncomingDelete} from "./components/incoming/incoming-delete";
 
 export class Router {
     constructor() {
@@ -73,11 +76,8 @@ export class Router {
                 filePathTemplate: '/templates/pages/incoming/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new IncomingCreate(this.openNewRoute.bind(this));
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/incoming/edit',
@@ -85,17 +85,13 @@ export class Router {
                 filePathTemplate: '/templates/pages/incoming/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new IncomingEdit(this.openNewRoute.bind(this));
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/incoming/delete',
                 load: () => {
-                },
-                unload: () => {
+                    new IncomingDelete(this.openNewRoute.bind(this));
                 },
             },
             //Роуты расходов
@@ -115,10 +111,6 @@ export class Router {
                 useLayout: '/templates/layout.html',
                 load: () => {
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/expense/edit',
@@ -127,16 +119,10 @@ export class Router {
                 useLayout: '/templates/layout.html',
                 load: () => {
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/expense/delete',
                 load: () => {
-                },
-                unload: () => {
                 },
             },
             //Роуты доходов/расходов
@@ -160,10 +146,6 @@ export class Router {
                 useLayout: '/templates/layout.html',
                 load: () => {
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/cashflow/edit',
@@ -172,10 +154,6 @@ export class Router {
                 useLayout: '/templates/layout.html',
                 load: () => {
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/cashflow/delete',
@@ -186,13 +164,18 @@ export class Router {
                 route: '/categories',
                 load: () => {
                 },
-                unload: () => {
-                },
             },
         ];
     }
 
     initEvents() {
+        if (window.location.pathname.includes('delete')) {
+            const url = new URL(window.location.href);
+            url.pathname = url.pathname.replace(/\/delete\/?$/, '');
+            url.search = '';
+            history.pushState(null, '', url);
+        }
+
         window.addEventListener('DOMContentLoaded', this.activateRoute.bind(this));
         window.addEventListener('popstate', this.activateRoute.bind(this));
         document.addEventListener('click', this.clickHandler.bind(this));
@@ -242,6 +225,16 @@ export class Router {
     }
 
     async activateRoute(e, oldRoute = null) {
+        if (oldRoute) {
+            const currentRoute = this.routes.find(item => item.route === oldRoute);
+
+            if (currentRoute.scripts && currentRoute.scripts.length > 0) {
+                currentRoute.scripts.forEach(script => {
+                    document.querySelector(`script[src='/js/${script}']`).remove();
+                })
+            }
+        }
+
         const urlRoute = window.location.pathname;
         const newRoute = this.routes.find(item => item.route === urlRoute);
 

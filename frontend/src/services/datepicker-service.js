@@ -44,12 +44,6 @@ export class DatePickerService {
     }
 
     checkAndNotify() {
-
-        console.log('Проверка дат:', {
-            dateFrom: this.dateFrom,
-            dateTo: this.dateTo,
-            callbackType: typeof this.onRangeComplete
-        })
         if (this.dateFrom && this.dateTo && typeof this.onRangeComplete === 'function') {
             this.onRangeComplete({
                 dateFrom: this.dateFrom,

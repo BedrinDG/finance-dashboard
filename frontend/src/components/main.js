@@ -40,9 +40,6 @@ export class Main {
             return this.openNewRoute(result.redirect);
         }
 
-        console.log(result.response)
-
-
         if (result.error || !result.response || (result.response && result.response.error)) {
             return alert('Ошибка при запросе операций. Ошибка: ' + result.response.message);
         }

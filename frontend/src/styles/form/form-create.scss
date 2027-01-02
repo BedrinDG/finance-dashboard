@@ -4,6 +4,28 @@
     flex-direction: column;
     align-items: start;
     gap: 20px;
+
+    .error-text-show {
+      display: block!important;
+    }
+
+    .form-error-text {
+      display:none;
+      font-size: 10px;
+      color: red;
+      margin-bottom: -18px;
+    }
+
+    .is-invalid {
+      border-color: red!important;
+    }
+    .form-input-block {
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      .item-input {
+        border: none!important;
+      }
+    }
     .item-actions {
       display: flex;
       justify-content: start;
