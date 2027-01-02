@@ -2,11 +2,27 @@ import {IncomingList} from "./components/incoming/incoming-list";
 import {ExpenseList} from "./components/expense/expense-list";
 import {Login} from "./components/auth/login";
 import {CashflowList} from "./components/cashflow/cashflow-list";
+import {SignUp} from "./components/auth/sign-up";
+import {AuthUtils} from "./utils/auth-utils";
+import {Logout} from "./components/auth/logout";
+import {Main} from "./components/main";
+import {FileUtils} from "./utils/file-utils";
+import {IncomingCreate} from "./components/incoming/incoming-create";
+import {IncomingEdit} from "./components/incoming/incoming-edit";
+import {IncomingDelete} from "./components/incoming/incoming-delete";
+import {ExpenseCreate} from "./components/expense/expense-create";
+import {ExpenseEdit} from "./components/expense/expense-edit";
+import {ExpenseDelete} from "./components/expense/expense-delete";
+import {CashflowCreate} from "./components/cashflow/cashflow-create";
+import {CashflowEdit} from "./components/cashflow/cashflow-edit";
+import {CashflowDelete} from "./components/cashflow/cashflow-delete";
+import {BalanceUtils} from "./utils/balance-utils";
 
 export class Router {
     constructor() {
         this.titlePageElement = document.getElementById('title');
         this.contentPageElement = document.getElementById('content');
+        this.userInfo = null;
 
         this.initEvents();
 
@@ -18,23 +34,15 @@ export class Router {
                 filePathTemplate: '/templates/pages/main.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new Main(this.openNewRoute.bind(this))
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
+                scripts: ['chart.js'],
             },
             //Роут страницы 404
             {
                 route: '/404',
                 title: 'Страница не найдена',
                 filePathTemplate: '/templates/pages/404.html',
-                load: () => {
-                },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             //Роуты авторизации
             {
@@ -50,15 +58,13 @@ export class Router {
                 title: 'Регистрация',
                 filePathTemplate: '/templates/pages/auth/sign-up.html',
                 load: () => {
-                },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
+                    new SignUp(this.openNewRoute.bind(this))
+                }
             },
             {
                 route: '/logout',
                 load: () => {
+                    new Logout(this.openNewRoute.bind(this))
                 }
             },
             //Роуты доходов
@@ -77,11 +83,8 @@ export class Router {
                 filePathTemplate: '/templates/pages/incoming/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new IncomingCreate(this.openNewRoute.bind(this));
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/incoming/edit',
@@ -89,17 +92,13 @@ export class Router {
                 filePathTemplate: '/templates/pages/incoming/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new IncomingEdit(this.openNewRoute.bind(this));
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/incoming/delete',
                 load: () => {
-                },
-                unload: () => {
+                    new IncomingDelete(this.openNewRoute.bind(this));
                 },
             },
             //Роуты расходов
@@ -118,11 +117,8 @@ export class Router {
                 filePathTemplate: '/templates/pages/expense/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new ExpenseCreate(this.openNewRoute.bind(this));
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/expense/edit',
@@ -130,17 +126,13 @@ export class Router {
                 filePathTemplate: '/templates/pages/expense/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new ExpenseEdit(this.openNewRoute.bind(this))
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/expense/delete',
                 load: () => {
-                },
-                unload: () => {
+                    new ExpenseDelete(this.openNewRoute.bind(this));
                 },
             },
             //Роуты доходов/расходов
@@ -163,11 +155,8 @@ export class Router {
                 filePathTemplate: '/templates/pages/cashflow/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new CashflowCreate(this.openNewRoute.bind(this));
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/cashflow/edit',
@@ -175,28 +164,26 @@ export class Router {
                 filePathTemplate: '/templates/pages/cashflow/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new CashflowEdit(this.openNewRoute.bind(this))
                 },
-                unload: () => {
-                },
-                scripts: [''],
-                styles: ['']
             },
             {
                 route: '/cashflow/delete',
                 load: () => {
+                    new CashflowDelete(this.openNewRoute.bind(this));
                 },
-            },
-            {
-                route: '/categories',
-                load: () => {
-                },
-                unload: () => {
-                },
-            },
+            }
         ];
     }
 
     initEvents() {
+        if (window.location.pathname.includes('delete')) {
+            const url = new URL(window.location.href);
+            url.pathname = url.pathname.replace(/\/delete\/?$/, '');
+            url.search = '';
+            history.pushState(null, '', url);
+        }
+
         window.addEventListener('DOMContentLoaded', this.activateRoute.bind(this));
         window.addEventListener('popstate', this.activateRoute.bind(this));
         document.addEventListener('click', this.clickHandler.bind(this));
@@ -210,6 +197,9 @@ export class Router {
 
     async clickHandler(e) {
         let element = null;
+
+        const logoutMenuElement = document.querySelector('.logout-menu');
+
         if (e.target.nodeName === 'A') {
             element = e.target
         } else if (e.target.parentNode.nodeName === 'A') {
@@ -222,6 +212,11 @@ export class Router {
                 list.classList.toggle('active-list');
             }
             return;
+        } else if (e.target.closest('#profile-name')) {
+            if (logoutMenuElement) {
+                logoutMenuElement.classList.toggle('show-menu');
+                return;
+            }
         }
 
         if (element) {
@@ -238,10 +233,26 @@ export class Router {
     }
 
     async activateRoute(e, oldRoute = null) {
+        if (oldRoute) {
+            const currentRoute = this.routes.find(item => item.route === oldRoute);
+
+            if (currentRoute.scripts && currentRoute.scripts.length > 0) {
+                currentRoute.scripts.forEach(script => {
+                    document.querySelector(`script[src='/js/${script}']`).remove();
+                })
+            }
+        }
+
         const urlRoute = window.location.pathname;
         const newRoute = this.routes.find(item => item.route === urlRoute);
 
         if (newRoute) {
+            if (newRoute.scripts && newRoute.scripts.length > 0) {
+                for (const script of newRoute.scripts) {
+                    await FileUtils.loadPageScript('/js/' + script);
+                }
+            }
+
             if (newRoute.title) {
                 this.titlePageElement.innerText = newRoute.title;
             }
@@ -253,16 +264,17 @@ export class Router {
                     contentBlock = document.getElementById('content-layout');
 
                     this.profileNameElement = document.getElementById('profile-name');
-                    // if (!this.userInfo) {
-                    //     let userInfo = AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)
-                    //     if (userInfo) {
-                    //         userInfo = JSON.parse(userInfo)
-                    //         if (userInfo.name) {
-                    //             this.userInfo = userInfo.name
-                    //         }
-                    //     }
-                    // }
-                    // this.profileNameElement.innerText = this.userInfo
+                    if (!this.userInfo) {
+                        let userInfo = AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)
+                        if (userInfo) {
+                            userInfo = JSON.parse(userInfo)
+                            if (userInfo.name) {
+                                this.userInfo = userInfo.name
+                            }
+                        }
+                    }
+                    this.profileNameElement.innerText = this.userInfo
+                    document.getElementById('balance').innerText = await BalanceUtils.getBalance();
 
                     this.activateMenuItem(newRoute);
                 }

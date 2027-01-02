@@ -111,6 +111,7 @@
 
           .wrapper-list {
             display: block !important;
+
             .wrapper-list__item {
 
               a {
@@ -131,6 +132,7 @@
         border-bottom: 1px solid #D9d9d9;
 
         .content-balance__count {
+          display: inline;
           margin-left: 10px;
           font-weight: bold;
           font-size: 14px;
@@ -144,6 +146,40 @@
         justify-content: start;
         align-items: center;
         gap: 16px;
+        position: relative;
+
+        .show-menu {
+          display: flex !important;
+        }
+
+        .logout-menu {
+          position: absolute;
+          top: 0;
+          left: 72px;
+          display: none;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+
+          border: 1px solid #0d6efd;
+          border-radius: 5px;
+          background-color: #0d6efd;
+          padding: 4px 16px;
+
+
+          .logout-text {
+            text-wrap: nowrap;
+            font-size: 14px;
+            color: white;
+          }
+
+          .logout-icon {
+            display: flex;
+            align-items: center;
+            width: 16px;
+            fill: white;
+          }
+        }
 
         .content-user__avatar {
           img {
@@ -152,6 +188,7 @@
         }
 
         .content-user__name {
+          cursor: pointer;
           font-size: 14px;
           line-height: 171%;
           color: #052c65;
@@ -171,6 +208,7 @@
     height: 100%;
     background: rgba(0, 0, 0, 0.45);
     position: absolute;
+
     .modal-window__card {
       border: 1px solid #ced4da;
       border-radius: 12px;
@@ -185,6 +223,7 @@
       justify-content: center;
       align-items: center;
       gap: 20px;
+
       .card-text {
         text-wrap: nowrap;
         font-weight: bold;
@@ -193,6 +232,7 @@
         color: #290661;
         margin-bottom: 20px;
       }
+
       .card-actions {
         display: flex;
         justify-content: center;
@@ -201,6 +241,7 @@
       }
     }
   }
+
   .closed {
     display: none !important;
   }

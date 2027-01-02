@@ -27,10 +27,10 @@ export class ExpenseList {
             cardsListElement.insertAdjacentHTML(
                 'afterbegin',
                 `<div class="form-list-card">
-                <div class="title-card" data-id="${category.id}">${category.title}</div>
+                <div class="title-card">${category.title}</div>
                 <div class="card-actions">
-                    <a href="/expense/edit" class="button button-secondary">Редактировать</a>
-                    <button class="button button-danger modal-window-close">Удалить</button>
+                    <a href="/expense/edit?id=${category.id}&title=${category.title}" class="button button-secondary">Редактировать</a>
+                    <a href="/expense/delete?id=${category.id}" class="button button-danger modal-window-close">Удалить</a>
                 </div>
             </div>`
             );

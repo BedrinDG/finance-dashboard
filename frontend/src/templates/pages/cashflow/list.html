@@ -1,31 +1,40 @@
 <section class="cashflow-list">
     <h1 class="title">Доходы и расходы</h1>
     <div class="cashflow-actions">
-        <a href="/cashflow/create?flow=incoming" class="button button-success">Создать доход</a>
+        <a href="/cashflow/create?flow=income" class="button button-success">Создать доход</a>
         <a href="/cashflow/create?flow=expense" class="button button-danger">Создать расход</a>
     </div>
     <div class="cashflow-table-section">
         <div class="cashflow-table__actions">
             <div class="actions-button">
-                <button class="active" id="today-period">Сегодня</button>
+                <button class="active period-button">Сегодня</button>
             </div>
             <div class="actions-button">
-                <button id="week-period">Неделя</button>
+                <button class="period-button" data-period='?period=week'>Неделя</button>
             </div>
             <div class="actions-button">
-                <button id="month-period">Месяц</button>
+                <button class="period-button" data-period='?period=month'>Месяц</button>
             </div>
             <div class="actions-button">
-                <button id="year-period">Год</button>
+                <button class="period-button" data-period='?period=year'>Год</button>
             </div>
             <div class="actions-button">
-                <button id="all-period">Все</button>
+                <button class="period-button" data-period='?period=all'>Все</button>
             </div>
             <div class="actions-button">
-                <button id="interval-period">Интервал</button>
+                <button class="period-button" data-period='interval'>Интервал</button>
                 <div class="actions-button__dates">
-                    <span>с <a>Дата</a></span>
-                    <span>по <a>Дата</a></span>
+                    <span>с</span>
+                    <span class="date-trigger">
+                        <span class="date-text" id="date-from-text">Дата</span>
+                        <input type="date" id="date-from" class="hidden-date-input">
+                    </span>
+
+                    <span>по</span>
+                    <span class="date-trigger">
+                        <span class="date-text" id="date-to-text">Дата</span>
+                        <input type="date" id="date-to" class="hidden-date-input">
+                    </span>
                 </div>
             </div>
         </div>

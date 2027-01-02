@@ -4,8 +4,14 @@ const config = {
     host: host,
     api: host + '/api',
     typeFlow: {
-        expense: 'expense',
-        income: 'income'
+        expense: {
+            en: 'expense',
+            ru: 'Расход'
+        },
+        income: {
+            en: 'income',
+            ru: 'Доход'
+        }
     }
 }
 
