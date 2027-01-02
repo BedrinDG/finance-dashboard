@@ -6,11 +6,15 @@ export class IncomingCreate {
         this.openNewRoute = openNewRoute;
         this.categoryNameElement = document.getElementById('category-name')
 
+        this.validations = [
+            {element: this.categoryNameElement}
+        ]
+
         document.getElementById('action-create').addEventListener('click', this.createIncomingCategory.bind(this))
     }
 
     async createIncomingCategory() {
-        if (ValidationUtils.validateForm([{element: this.categoryNameElement}])) {
+        if (ValidationUtils.validateForm(this.validations)) {
             const result = await HttpUtils.request('/categories/income', 'POST', true, {
                 title: this.categoryNameElement.value
             })

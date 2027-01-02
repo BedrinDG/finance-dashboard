@@ -4,10 +4,10 @@ export class CommonUtils {
     static getTypeFlow(type) {
         let typeHtml = null;
         switch (type) {
-            case config.typeFlow.expense:
+            case config.typeFlow.expense.en:
                 typeHtml ='<span class="">расход</span>'
                 break;
-            case config.typeFlow.income:
+            case config.typeFlow.income.en:
                 typeHtml ='<span class="">доход</span>'
                 break;
             default:

@@ -10,6 +10,13 @@ import {FileUtils} from "./utils/file-utils";
 import {IncomingCreate} from "./components/incoming/incoming-create";
 import {IncomingEdit} from "./components/incoming/incoming-edit";
 import {IncomingDelete} from "./components/incoming/incoming-delete";
+import {ExpenseCreate} from "./components/expense/expense-create";
+import {ExpenseEdit} from "./components/expense/expense-edit";
+import {ExpenseDelete} from "./components/expense/expense-delete";
+import {CashflowCreate} from "./components/cashflow/cashflow-create";
+import {CashflowEdit} from "./components/cashflow/cashflow-edit";
+import {CashflowDelete} from "./components/cashflow/cashflow-delete";
+import {BalanceUtils} from "./utils/balance-utils";
 
 export class Router {
     constructor() {
@@ -110,6 +117,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/expense/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new ExpenseCreate(this.openNewRoute.bind(this));
                 },
             },
             {
@@ -118,11 +126,13 @@ export class Router {
                 filePathTemplate: '/templates/pages/expense/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new ExpenseEdit(this.openNewRoute.bind(this))
                 },
             },
             {
                 route: '/expense/delete',
                 load: () => {
+                    new ExpenseDelete(this.openNewRoute.bind(this));
                 },
             },
             //Роуты доходов/расходов
@@ -145,6 +155,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/cashflow/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new CashflowCreate(this.openNewRoute.bind(this));
                 },
             },
             {
@@ -153,18 +164,15 @@ export class Router {
                 filePathTemplate: '/templates/pages/cashflow/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
+                    new CashflowEdit(this.openNewRoute.bind(this))
                 },
             },
             {
                 route: '/cashflow/delete',
                 load: () => {
+                    new CashflowDelete(this.openNewRoute.bind(this));
                 },
-            },
-            {
-                route: '/categories',
-                load: () => {
-                },
-            },
+            }
         ];
     }
 
@@ -266,6 +274,7 @@ export class Router {
                         }
                     }
                     this.profileNameElement.innerText = this.userInfo
+                    document.getElementById('balance').innerText = await BalanceUtils.getBalance();
 
                     this.activateMenuItem(newRoute);
                 }

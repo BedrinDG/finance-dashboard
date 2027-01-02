@@ -1,0 +1,50 @@
+<section class="cashflow-list">
+    <h1 class="title">Доходы и расходы</h1>
+    <div class="cashflow-actions">
+        <a href="/cashflow/create?flow=incoming" class="button button-success">Создать доход</a>
+        <a href="/cashflow/create?flow=expense" class="button button-danger">Создать расход</a>
+    </div>
+    <div class="cashflow-table-section">
+        <div class="cashflow-table__actions">
+            <div class="actions-button">
+                <button class="active" id="today-period">Сегодня</button>
+            </div>
+            <div class="actions-button">
+                <button id="week-period">Неделя</button>
+            </div>
+            <div class="actions-button">
+                <button id="month-period">Месяц</button>
+            </div>
+            <div class="actions-button">
+                <button id="year-period">Год</button>
+            </div>
+            <div class="actions-button">
+                <button id="all-period">Все</button>
+            </div>
+            <div class="actions-button">
+                <button id="interval-period">Интервал</button>
+                <div class="actions-button__dates">
+                    <span>с <a>Дата</a></span>
+                    <span>по <a>Дата</a></span>
+                </div>
+            </div>
+        </div>
+        <div class="cashflow-table__data">
+            <table>
+                <thead>
+                <tr>
+                    <th>№ операции</th>
+                    <th>Тип</th>
+                    <th>Категория</th>
+                    <th>Сумма</th>
+                    <th>Дата</th>
+                    <th>Комментарий</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="cashflow-table__data">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

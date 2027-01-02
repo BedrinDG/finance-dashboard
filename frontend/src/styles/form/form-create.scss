@@ -25,6 +25,15 @@
       .item-input {
         border: none!important;
       }
+      .select-input {
+        appearance: none;
+
+        background-image: url('../public/images/arrow.svg');
+        background-repeat: no-repeat;
+
+        background-position: right 20px center;
+        background-size: 12px 12px;
+      }
     }
     .item-actions {
       display: flex;

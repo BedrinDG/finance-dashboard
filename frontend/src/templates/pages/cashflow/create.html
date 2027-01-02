@@ -1,13 +1,25 @@
 <section class="form">
     <h1 class="title">Создание дохода/расхода</h1>
     <div class="form-card__item">
-        <input type="text" class="item-input input" placeholder="Тип...">
-        <input type="text" class="item-input input" placeholder="Категория...">
-        <input type="text" class="item-input input" placeholder="Сумма в $...">
-        <input type="text" class="item-input input" placeholder="Дата...">
-        <input type="text" class="item-input input" placeholder="Комментарий...">
+        <div class="form-input-block">
+            <input type="text" class="item-input input" id="type" placeholder="Тип..." disabled>
+        </div>
+        <div class="form-input-block">
+            <select class="item-input input select-input" id="category" required></select>
+        </div>
+        <div class="form-error-text">Введите Сумму</div>
+        <div class="form-input-block">
+            <input type="number" class="item-input input" id="amount" placeholder="Сумма в $...">
+        </div>
+        <div class="form-error-text">Выберите дату</div>
+        <div class="form-input-block">
+            <input type="date" class="item-input input" id="date" placeholder="Дата...">
+        </div>
+        <div class="form-input-block">
+            <input type="text" class="item-input input" id="description" placeholder="Комментарий...">
+        </div>
         <div class="item-actions">
-            <button class="button button-success">Создать</button>
+            <button class="button button-success" id="action-create">Создать</button>
             <a href="/cashflow" class="button button-danger">Отменить</a>
         </div>
     </div>

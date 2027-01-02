@@ -1,16 +1,40 @@
 import {HttpUtils} from "../../utils/http-utils";
 import {CommonUtils} from "../../utils/common-utils";
 import {ModalWindowUtils} from "../../utils/modalWindow-utils";
+import {DatePickerService} from "../../services/datepicker-service";
 
 export class CashflowList {
     constructor(openNewRoute) {
         this.openNewRoute = openNewRoute;
+
         document.getElementById('modal-window-text').innerText = 'Вы действительно хотите удалить операцию?';
+
+        this.periodButtonElement = document.querySelectorAll('.period-button')
+        this.periodButtonElement.forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (this.datePicker) {
+                    this.datePicker.reset();
+                }
+                document.querySelector('.period-button.active')?.classList.remove('active');
+                e.target.classList.add('active');
+                if (e.target.dataset.period === 'interval') {
+                    this.datePicker = new DatePickerService({onRangeComplete: ({dateFrom, dateTo}) => {
+                            const query = `?period=interval&dateFrom=${dateFrom}&dateTo=${dateTo}`;
+                            this.getCashflow(query);
+                        }
+                    })
+                    ;
+                } else {
+                    this.getCashflow(e.target.dataset.period);
+                }
+            })
+        })
+
         this.getCashflow().then();
     }
 
-    async getCashflow() {
-        const result = await HttpUtils.request('/operations?period=all');
+    async getCashflow(period = '') {
+        const result = await HttpUtils.request('/operations' + period, 'GET', true);
         if (result.redirect) {
             return this.openNewRoute(result.redirect);
         }
@@ -24,11 +48,12 @@ export class CashflowList {
 
     showRecords(result) {
         const recordsElement = document.getElementById('cashflow-table__data');
+        recordsElement.innerHTML = '';
         result.forEach(element => {
             const trElement = document.createElement('tr');
             trElement.insertCell().innerText = element.id;
             trElement.insertCell().innerHTML = CommonUtils.getTypeFlow(element.type);
-            trElement.insertCell().innerText = element.category;
+            trElement.insertCell().innerText = !element.category ? 'Без категории' : element.category;
             trElement.insertCell().innerText = element.amount + '$';
             trElement.insertCell().innerText = new Intl.DateTimeFormat('ru-Ru').format(new Date(element.date));
             trElement.insertCell().innerText = element.comment;

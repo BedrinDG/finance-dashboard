@@ -1,13 +1,13 @@
 <section class="form">
     <h1 class="title">Редактирование дохода/расхода</h1>
     <div class="form-card__item">
-        <input type="text" class="item-input input" placeholder="Тип...">
-        <input type="text" class="item-input input" placeholder="Категория...">
-        <input type="text" class="item-input input" placeholder="Сумма в $...">
-        <input type="text" class="item-input input" placeholder="Дата...">
-        <input type="text" class="item-input input" placeholder="Комментарий...">
+        <input type="text" class="item-input input" id="type" placeholder="Тип..." disabled>
+        <select class="item-input input select-input" id="category" required></select>
+        <input type="number" class="item-input input" id="amount" placeholder="Сумма в $...">
+        <input type="date" class="item-input input" id="date" placeholder="Дата...">
+        <input type="text" class="item-input input" id="description" placeholder="Комментарий...">
         <div class="item-actions">
-            <button class="button button-success">Создать</button>
+            <button class="button button-success" id="action-edit">Сохранить</button>
             <a href="/cashflow" class="button button-danger">Отменить</a>
         </div>
     </div>

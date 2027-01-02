@@ -54,6 +54,10 @@ export class Main {
             if (element.type === 'expense') {
                 if (expenseData.length > 0) {
                     for (let i = 0; i < expenseData.length; i++) {
+
+                        if (!element.category) {
+                            element.category = 'Без категории';
+                        };
                         if (expenseData[i].category === element.category) {
                             expenseData[i].amount = expenseData[i].amount + element.amount;
                             return;
